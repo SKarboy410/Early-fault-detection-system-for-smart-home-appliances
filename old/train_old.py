@@ -71,11 +71,9 @@ pos_weight = torch.tensor([pos_weight], dtype = torch.float32, device = device)
 criterion = nn.BCEWithLogitsLoss(pos_weight=pos_weight)
 
 #optimization
-learning_rate = 0.001
-optimizer = torch.optim.Adam(model.parameters(), lr = learning_rate)
+optimizer = torch.optim.Adam(model.parameters(), lr = 0.001)
 
 #TRAINING
-
 X_batch, y_batch = next(iter(train_loader))
 
 X_batch = X_batch.to(device)
